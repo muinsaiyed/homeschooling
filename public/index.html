@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ilham Homeschooling</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Ilham Homeschooling</h1>
+      <nav class="tabs">
+        <button class="tab active" data-tab="dictionary">Dictionary</button>
+        <button class="tab" data-tab="spelling">Spelling</button>
+        <button class="tab" data-tab="reading">Reading</button>
+        <!-- Future tabs can go here -->
+      </nav>
+    </header>
+
+    <main>
+      <section id="dictionary" class="tab-panel active" aria-label="Dictionary">
+        <h2 class="sr-only">Dictionary</h2>
+        <form id="dict-form" autocomplete="off">
+          <label for="word" class="input-label">Look up a word</label>
+          <div class="row">
+            <input id="word" name="word" type="text" inputmode="text" placeholder="e.g., curious" required />
+            <button type="submit">Define</button>
+          </div>
+        </form>
+        <div id="result" class="card hidden" role="region" aria-live="polite"></div>
+      </section>
+
+      <section id="spelling" class="tab-panel" aria-label="Spelling Game">
+        <h2 class="sr-only">Spelling Game</h2>
+        
+        <!-- Word List Input -->
+        <div class="spelling-section">
+          <h3>Add Spelling Words</h3>
+          <form id="word-list-form" autocomplete="off">
+            <label for="word-list" class="input-label">Enter words separated by commas</label>
+            <div class="row">
+              <input id="word-list" name="word-list" type="text" placeholder="e.g., cat, dog, house, friend" />
+              <button type="submit">Add Words</button>
+            </div>
+          </form>
+          <div id="current-words" class="current-words hidden">
+            <div class="caption">Current Words</div>
+            <div class="word-tags"></div>
+            <button id="clear-words" class="secondary-btn">Clear All</button>
+          </div>
+        </div>
+
+        <!-- Spelling Game -->
+        <div class="spelling-section">
+          <h3>Unscramble Game</h3>
+          <div id="game-area" class="game-area hidden">
+            <div class="game-stats">
+              <span class="score">Score: <span id="score">0</span></span>
+              <span class="word-count">Word <span id="current-word-num">1</span> of <span id="total-words">0</span></span>
+            </div>
+            
+            <div class="scrambled-word">
+              <div class="caption">Unscramble this word:</div>
+              <div id="scrambled-letters" class="scrambled-letters"></div>
+            </div>
+            
+            <form id="unscramble-form" autocomplete="off">
+              <label for="guess" class="input-label">Your answer</label>
+              <div class="row">
+                <input id="guess" name="guess" type="text" placeholder="Type the correct spelling" required />
+                <button type="submit">Check</button>
+              </div>
+            </form>
+            
+            <div id="game-feedback" class="game-feedback hidden"></div>
+            
+            <div class="game-controls">
+              <button id="next-word" class="hidden">Next Word</button>
+              <button id="restart-game" class="secondary-btn">Restart Game</button>
+            </div>
+          </div>
+          
+          <div id="no-words-message" class="no-words-message">
+            <p>Add some spelling words above to start the game!</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="reading" class="tab-panel" aria-label="Reading Comprehension">
+        <h2 class="sr-only">Reading Comprehension</h2>
+        
+        <!-- Grade Level Selection -->
+        <div class="reading-section">
+          <h3>Generate Reading Passage</h3>
+          <form id="reading-form" autocomplete="off">
+            <label for="difficulty-level" class="input-label">Select Difficulty Level</label>
+            <div class="row">
+              <select id="difficulty-level" name="difficulty-level" required>
+                <option value="">Choose a difficulty level</option>
+                <option value="A">Level A</option>
+                <option value="B">Level B</option>
+                <option value="C">Level C</option>
+                <option value="D">Level D</option>
+              </select>
+              <button type="submit">Generate Passage</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Reading Passage Display -->
+        <div id="reading-content" class="reading-content hidden">
+          <div class="passage-section">
+            <h3>Reading Passage</h3>
+            <div id="passage" class="passage"></div>
+          </div>
+
+          <div class="questions-section">
+            <h3>Comprehension Questions</h3>
+            <form id="questions-form">
+              <div id="questions" class="questions"></div>
+              <button type="submit" class="submit-answers">Submit Answers</button>
+            </form>
+          </div>
+
+          <div id="reading-results" class="reading-results hidden">
+            <h3>Results</h3>
+            <div class="score-display">
+              <span class="final-score">Score: <span id="final-score">0</span>/0</span>
+            </div>
+            <div id="answer-feedback" class="answer-feedback"></div>
+            <button id="new-passage" class="secondary-btn">Generate New Passage</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <small>Made with love for learning.</small>
+    </footer>
+
+    <script src="/script.js" type="module"></script>
+  </body>
+  </html>
+
